@@ -56,11 +56,11 @@ export default function BarbersPage() {
 
     return (
         <div className="space-y-6">
-            <div className="flex justify-between items-center">
-                <h1 className="text-3xl font-bold font-serif text-[var(--barber-blue)]">Gestión de Barberos</h1>
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <h1 className="text-2xl sm:text-3xl font-bold font-serif text-[var(--barber-blue)]">Gestión de Barberos</h1>
                 <Dialog open={isDialogOpen} onOpenChange={(open) => { setIsDialogOpen(open); if (!open) { setEditingId(null); setFormData({ name: "", specialty: "", imageUrl: "" }); } }}>
                     <DialogTrigger asChild>
-                        <Button className="bg-[var(--barber-red)] hover:bg-red-700"><Plus className="w-4 h-4 mr-2" /> Nuevo Barbero</Button>
+                        <Button className="bg-[var(--barber-red)] hover:bg-red-700 whitespace-nowrap"><Plus className="w-4 h-4 mr-2" /> Nuevo Barbero</Button>
                     </DialogTrigger>
                     <DialogContent>
                         <DialogHeader>
@@ -85,42 +85,44 @@ export default function BarbersPage() {
                 </Dialog>
             </div>
 
-            <div className="bg-white rounded-md shadow border">
-                <Table>
-                    <TableHeader>
-                        <TableRow>
-                            <TableHead>Avatar</TableHead>
-                            <TableHead>Nombre</TableHead>
-                            <TableHead>Especialidades</TableHead>
-                            <TableHead className="text-right">Acciones</TableHead>
-                        </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                        {!barbers ? (
-                            <TableRow><TableCell colSpan={4} className="text-center py-4">Cargando...</TableCell></TableRow>
-                        ) : barbers.length === 0 ? (
-                            <TableRow><TableCell colSpan={4} className="text-center py-4">No hay barberos registrados.</TableCell></TableRow>
-                        ) : (
-                            barbers.map((barber) => (
-                                <TableRow key={barber._id}>
-                                    <TableCell>
-                                        {barber.imageUrl ? (
-                                            <img src={barber.imageUrl} alt={barber.name} className="w-10 h-10 rounded-full object-cover" />
-                                        ) : (
-                                            <div className="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center"><User className="w-5 h-5 text-slate-500" /></div>
-                                        )}
-                                    </TableCell>
-                                    <TableCell className="font-medium">{barber.name}</TableCell>
-                                    <TableCell>{barber.specialty.join(", ")}</TableCell>
-                                    <TableCell className="text-right space-x-2">
-                                        <Button variant="ghost" size="icon" onClick={() => handleEdit(barber)}><Pencil className="w-4 h-4" /></Button>
-                                        <Button variant="ghost" size="icon" className="text-red-500 hover:text-red-700" onClick={() => handleDelete(barber._id)}><Trash2 className="w-4 h-4" /></Button>
-                                    </TableCell>
-                                </TableRow>
-                            ))
-                        )}
-                    </TableBody>
-                </Table>
+            <div className="bg-white rounded-md shadow border overflow-x-auto">
+                <div className="min-w-[450px]">
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>Avatar</TableHead>
+                                <TableHead>Nombre</TableHead>
+                                <TableHead>Especialidades</TableHead>
+                                <TableHead className="text-right">Acciones</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {!barbers ? (
+                                <TableRow><TableCell colSpan={4} className="text-center py-4">Cargando...</TableCell></TableRow>
+                            ) : barbers.length === 0 ? (
+                                <TableRow><TableCell colSpan={4} className="text-center py-4">No hay barberos registrados.</TableCell></TableRow>
+                            ) : (
+                                barbers.map((barber) => (
+                                    <TableRow key={barber._id}>
+                                        <TableCell>
+                                            {barber.imageUrl ? (
+                                                <img src={barber.imageUrl} alt={barber.name} className="w-10 h-10 rounded-full object-cover" />
+                                            ) : (
+                                                <div className="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center"><User className="w-5 h-5 text-slate-500" /></div>
+                                            )}
+                                        </TableCell>
+                                        <TableCell className="font-medium">{barber.name}</TableCell>
+                                        <TableCell>{barber.specialty.join(", ")}</TableCell>
+                                        <TableCell className="text-right space-x-2">
+                                            <Button variant="ghost" size="icon" onClick={() => handleEdit(barber)}><Pencil className="w-4 h-4" /></Button>
+                                            <Button variant="ghost" size="icon" className="text-red-500 hover:text-red-700" onClick={() => handleDelete(barber._id)}><Trash2 className="w-4 h-4" /></Button>
+                                        </TableCell>
+                                    </TableRow>
+                                ))
+                            )}
+                        </TableBody>
+                    </Table>
+                </div>
             </div>
         </div>
     );

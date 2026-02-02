@@ -47,11 +47,11 @@ export default function CarouselPage() {
 
     return (
         <div className="space-y-6">
-            <div className="flex justify-between items-center">
-                <h1 className="text-3xl font-bold font-serif text-[var(--barber-blue)]">Gestión del Carrusel</h1>
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <h1 className="text-2xl sm:text-3xl font-bold font-serif text-[var(--barber-blue)]">Gestión del Carrusel</h1>
                 <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
                     <DialogTrigger asChild>
-                        <Button className="bg-[var(--barber-red)] hover:bg-red-700"><Plus className="w-4 h-4 mr-2" /> Agregar Imagen</Button>
+                        <Button className="bg-[var(--barber-red)] hover:bg-red-700 whitespace-nowrap"><Plus className="w-4 h-4 mr-2" /> Agregar Imagen</Button>
                     </DialogTrigger>
                     <DialogContent>
                         <DialogHeader>

@@ -59,11 +59,11 @@ export default function ServicesPage() {
 
     return (
         <div className="space-y-6">
-            <div className="flex justify-between items-center">
-                <h1 className="text-3xl font-bold font-serif text-[var(--barber-blue)]">Gestión de Servicios</h1>
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <h1 className="text-2xl sm:text-3xl font-bold font-serif text-[var(--barber-blue)]">Gestión de Servicios</h1>
                 <Dialog open={isDialogOpen} onOpenChange={(open) => { setIsDialogOpen(open); if (!open) { setEditingId(null); setFormData({ name: "", price: "", description: "" }); } }}>
                     <DialogTrigger asChild>
-                        <Button className="bg-[var(--barber-red)] hover:bg-red-700"><Plus className="w-4 h-4 mr-2" /> Nuevo Servicio</Button>
+                        <Button className="bg-[var(--barber-red)] hover:bg-red-700 whitespace-nowrap"><Plus className="w-4 h-4 mr-2" /> Nuevo Servicio</Button>
                     </DialogTrigger>
                     <DialogContent>
                         <DialogHeader>
@@ -88,39 +88,41 @@ export default function ServicesPage() {
                 </Dialog>
             </div>
 
-            <div className="bg-white rounded-md shadow border">
-                <Table>
-                    <TableHeader>
-                        <TableRow>
-                            <TableHead>Nombre</TableHead>
-                            <TableHead>Precio</TableHead>
-                            <TableHead>Descripción</TableHead>
-                            <TableHead className="text-right">Acciones</TableHead>
-                        </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                        {!services ? (
-                            <TableRow><TableCell colSpan={4} className="text-center py-4">Cargando...</TableCell></TableRow>
-                        ) : services.length === 0 ? (
-                            <TableRow><TableCell colSpan={4} className="text-center py-4">No hay servicios registrados.</TableCell></TableRow>
-                        ) : (
-                            services.map((service) => (
-                                <TableRow key={service._id}>
-                                    <TableCell className="font-medium flex items-center gap-2">
-                                        <Scissors className="w-4 h-4 text-[var(--barber-red)]" />
-                                        {service.name}
-                                    </TableCell>
-                                    <TableCell>${service.price}</TableCell>
-                                    <TableCell className="text-muted-foreground text-sm">{service.description}</TableCell>
-                                    <TableCell className="text-right space-x-2">
-                                        <Button variant="ghost" size="icon" onClick={() => handleEdit(service)}><Pencil className="w-4 h-4" /></Button>
-                                        <Button variant="ghost" size="icon" className="text-red-500 hover:text-red-700" onClick={() => handleDelete(service._id)}><Trash2 className="w-4 h-4" /></Button>
-                                    </TableCell>
-                                </TableRow>
-                            ))
-                        )}
-                    </TableBody>
-                </Table>
+            <div className="bg-white rounded-md shadow border overflow-x-auto">
+                <div className="min-w-[500px]">
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>Nombre</TableHead>
+                                <TableHead>Precio</TableHead>
+                                <TableHead>Descripción</TableHead>
+                                <TableHead className="text-right">Acciones</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {!services ? (
+                                <TableRow><TableCell colSpan={4} className="text-center py-4">Cargando...</TableCell></TableRow>
+                            ) : services.length === 0 ? (
+                                <TableRow><TableCell colSpan={4} className="text-center py-4">No hay servicios registrados.</TableCell></TableRow>
+                            ) : (
+                                services.map((service) => (
+                                    <TableRow key={service._id}>
+                                        <TableCell className="font-medium flex items-center gap-2">
+                                            <Scissors className="w-4 h-4 text-[var(--barber-red)]" />
+                                            {service.name}
+                                        </TableCell>
+                                        <TableCell>${service.price}</TableCell>
+                                        <TableCell className="text-muted-foreground text-sm">{service.description}</TableCell>
+                                        <TableCell className="text-right space-x-2">
+                                            <Button variant="ghost" size="icon" onClick={() => handleEdit(service)}><Pencil className="w-4 h-4" /></Button>
+                                            <Button variant="ghost" size="icon" className="text-red-500 hover:text-red-700" onClick={() => handleDelete(service._id)}><Trash2 className="w-4 h-4" /></Button>
+                                        </TableCell>
+                                    </TableRow>
+                                ))
+                            )}
+                        </TableBody>
+                    </Table>
+                </div>
             </div>
         </div>
     );
